@@ -1509,10 +1509,12 @@
                     bonus += foundGloves.reload_speed;
                 }
             }
-
+            
+            /*
             if(collection_status === true){
                 bonus += 0.1;
             }
+            */
 
             return bonus;
         }
@@ -1822,7 +1824,7 @@
             );
             
             
-
+            /*
             let reload_time = (
                 (
                     (
@@ -1834,6 +1836,23 @@
                     1-(get_adrenaline_boost(adrenaline.value))
                 )
             );
+            */
+
+            let glove_coll_bonus = 0;
+            if(gcr.checked){
+                glove_coll_bonus = 0.1;
+            }
+
+            let reload_time = (
+                (
+                    (
+                        get_reload(user_gun.value,user_gun_rarity.value)*(1-(0.08+0.04*(get_rm_level(augs)-1)))*(1-get_helmet_reload(user_helm.value,helmet_rarity.value))*(1-get_gloves_reload(nimble.value,user_gloves.value,gloves_rarity.value,gcr.checked)-get_adrenaline_boost(adrenaline.value))
+                    )-(
+                        get_collection_reload(user_gun_category,user_gun_collections)+get_mastery_reload(user_gun_category,gun_mastery.value)+get_gloves_mastery_reload(gloves_m.value)+glove_coll_bonus
+                    )
+                )
+            )
+
             if(reload_time < get_reload(user_gun.value,user_gun_rarity.value)*0.2){
                 reload_time = get_reload(user_gun.value,user_gun_rarity.value)*0.2;
             }
