@@ -35,6 +35,12 @@
                         <li class="nav-item">
                             <a class="nav-link" href="armor.html">Armor</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="builds.html">Builds</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="prices.html">Prices</a>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -354,7 +360,7 @@
                                     <select id="gun_name">
                                         <option value="no_gun" selected>----------</option>
                                         <optgroup label="Pistols">
-                                            <option value="HVM 001">HVM 001</option>
+                                            <option value="HVM 001" selected>HVM 001</option>
                                             <option value="CM 202">CM 202</option>
                                             <option value="RIA 313">RIA 313</option>
                                             <option value="Sabre">Sabre</option>
@@ -652,8 +658,8 @@
                                     </select>
                                     <select id="elite_type">
                                         <option value="not_elite" selected>----------</option>
-                                        <option value="elite_other">Elite (other)</option>
-                                        <option value="chitinous_hide">Elite (Berserk)</option>
+                                        <option value="elite_other">Elite</option>
+                                        <!-- <option value="chitinous_hide">Elite (Berserk)</option> -->
                                     </select>
                                     <p>in</p>
                                     <select id="gamemode">
@@ -663,13 +669,28 @@
                                         <option value="apocalypse">Apocalypse</option>
                                     </select>
                                     <label class="ms-5">
+                                        <button id="nm_sne">NM SNE</button>
+                                    </label>
+                                    <label class="ms-4">
+                                        <button id="apoc_sne">Apoc SNE</button>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="text-center">
+                                    <label class="ms-5">
                                         <input type="checkbox" id="red_perk">
                                         Killing Machine
+                                    </label>
+                                    <label class="ms-4">
+                                        <input type="checkbox" id="zerf_bang">
+                                        <span class="additional-information" title="Zerfallen does 2x damage if both the ball and the explosion hit the enemy.">Wallbangs</span>
                                     </label>
                                     <label class="ms-4">
                                         <input type="checkbox" id="boss_target">
                                         Shooting at boss
                                     </label>
+                                    
                                 </td>
                             </tr>
                             <tr>
@@ -797,11 +818,16 @@
         const gamemode = document.getElementById("gamemode");
         const user_gun = document.getElementById("gun_name");
         const user_gun_rarity = document.getElementById("gun_rarity");
+        const wallbangs = document.getElementById("zerf_bang");
+        const nm_sne = document.getElementById("nm_sne");
+        const apoc_sne = document.getElementById("apoc_sne");
 
 
-        const unique_guns = ["HIKS M1000","CM X-1 Furie","RIA Trident","Handkanone","Bayonet","Planet Stormer Ltd Edition","CM 352 Quasar","HIKS A10","CM 000 Kelvin","Donderbus","Ronson 5X5","RIA 75","HIKS 888 CAW","RIA 8A","RIA 15 SE","CM 467","CM Laser Drill","CM Proton Arc","Ronson WPX Incinerator","Ricochet","Vitriol","Zerfallen","Torment","HIKS S4000","CM 505 Alpha Ltd. Edition","Supermarine Alpha Ltd Edition"]
-        const cs_guns = ["HIKS M1000","CM X-1 Furie","RIA Trident"]
-        const prem_guns = ["Handkanone","Bayonet","Planet Stormer Ltd Edition","CM 352 Quasar","HIKS A10","CM 000 Kelvin","Donderbus","Ronson 5X5","RIA 75","HIKS 888 CAW","RIA 8A","RIA 15 SE","CM 467","CM Laser Drill","CM Proton Arc","Ronson WPX Incinerator","Ricochet","Vitriol","Zerfallen","Torment","HIKS S4000","CM 505 Alpha Ltd. Edition","Supermarine Alpha Ltd Edition"]
+        const unique_guns = ["HIKS M1000","CM X-1 Furie","RIA Trident","Handkanone","Bayonet","Planet Stormer Ltd Edition","CM 352 Quasar","HIKS A10","CM 000 Kelvin","Donderbus","Ronson 5X5","RIA 75","HIKS 888 CAW","RIA 8A","RIA 15 SE","CM 467","CM Laser Drill","CM Proton Arc","Ronson WPX Incinerator","Ricochet","Vitriol","Zerfallen","Torment","HIKS S4000","CM 505 Alpha Ltd. Edition","Supermarine Alpha Ltd Edition"];
+        const cs_guns = ["HIKS M1000","CM X-1 Furie","RIA Trident"];
+        const prem_guns = ["Handkanone","Bayonet","Planet Stormer Ltd Edition","CM 352 Quasar","HIKS A10","CM 000 Kelvin","Donderbus","Ronson 5X5","RIA 75","HIKS 888 CAW","RIA 8A","RIA 15 SE","CM 467","CM Laser Drill","CM Proton Arc","Ronson WPX Incinerator","Ricochet","Vitriol","Zerfallen","Torment","HIKS S4000","CM 505 Alpha Ltd. Edition","Supermarine Alpha Ltd Edition"];
+
+        const bosses = ["necrosis"];
 
         let weaponsData;
         async function loadWeaponData() {
@@ -924,6 +950,28 @@
             gloves_rarity.value = "red_black";
         });
 
+        nm_sne.addEventListener("click",()=>{
+            enemy_rarity.value = "savage";
+            enemy_type.value = "necrosis";
+            elite_type.value = "elite_other";
+            gamemode.value = "nightmare";
+            boss_target.checked = true;
+        });
+
+        apoc_sne.addEventListener("click", ()=>{
+            enemy_rarity.value = "savage";
+            enemy_type.value = "necrosis";
+            elite_type.value = "elite_other";
+            gamemode.value = "apocalypse";
+            boss_target.checked = true;
+        });
+
+        enemy_type.addEventListener("input",()=>{
+            if(bosses.includes(enemy_type.value)){
+                boss_target.checked = true;
+            }
+        });
+
         // same thing but for common skill breakpoints
 
         fr_button.addEventListener("click",()=>{
@@ -1027,6 +1075,7 @@
             augment_3_level.value=12;
             augment_4_level.value=12;
             red_perk.checked=true;
+            wallbangs.checked = true;
         });
 
         // you get the point bro
@@ -1055,18 +1104,28 @@
                 weapon_base_cores.value = 0;
             }
         });
+
+        
         
         function get_damage(gun_name,rarity) {
+            let returnedDamage;
+
             const gunData = weaponsData.filter(
                 item => item.name === gun_name
             );
             if(rarity<2 && !cs_guns.includes(gun_name)){
-                return gunData[rarity].damage;
+                returnedDamage = gunData[rarity].damage;
             } else if(!cs_guns.includes(gun_name)) {
-                return (gunData[rarity-1].damage)*1.5;
+                returnedDamage = (gunData[rarity-1].damage)*1.5;
             } else {
-                return gunData[0].damage;
+                returnedDamage = gunData[0].damage;
             }
+
+            if(wallbangs.checked && gun_name === "Zerfallen"){
+                returnedDamage *= 2;
+            }
+            
+            return returnedDamage;
         };
 
         function get_deadly_level(aug_array) {
@@ -1811,8 +1870,11 @@
                     )
                 )
             }
+            let super_crit_damage_print;
             if(!isNaN(super_crit_damage)){
-                super_crit_damage = super_crit_damage.toLocaleString(undefined, {maximumFractionDigits: 2});
+                super_crit_damage_print = super_crit_damage.toLocaleString(undefined, {maximumFractionDigits: 2});
+            } else {
+                super_crit_damage_print = "N/A";
             }
 
             let rps = (
@@ -1843,15 +1905,19 @@
                 glove_coll_bonus = 0.1;
             }
 
+            /*
             let reload_time = (
                 (
                     (
-                        get_reload(user_gun.value,user_gun_rarity.value)*(1-(0.08+0.04*(get_rm_level(augs)-1)))*(1-get_helmet_reload(user_helm.value,helmet_rarity.value))*(1-get_gloves_reload(nimble.value,user_gloves.value,gloves_rarity.value,gcr.checked)-get_adrenaline_boost(adrenaline.value))
+                        get_reload(user_gun.value,user_gun_rarity.value)*(1-(0.08+0.04*(get_rm_level(augs)-1)))*((1-get_fast_reload(fast_reload.value))*((1-get_helmet_reload(user_helm.value,helmet_rarity.value))*(1-get_gloves_reload(nimble.value,user_gloves.value,gloves_rarity.value,gcr.checked)))-get_adrenaline_boost(adrenaline.value))
                     )-(
                         get_collection_reload(user_gun_category,user_gun_collections)+get_mastery_reload(user_gun_category,gun_mastery.value)+get_gloves_mastery_reload(gloves_m.value)+glove_coll_bonus
                     )
                 )
             )
+            */
+
+            let reload_time = (get_reload(user_gun.value,user_gun_rarity.value))*(1-(0.08+0.04*(get_rm_level(augs)-1)))*((1-get_fast_reload(fast_reload.value))*((1-get_helmet_reload(user_helm.value,helmet_rarity.value))*(1-get_gloves_reload(nimble.value,user_gloves.value,gloves_rarity.value,gcr.checked))-get_adrenaline_boost(adrenaline.value))-(get_collection_reload(user_gun_category,user_gun_collections)+get_mastery_reload(user_gun_category,gun_mastery.value)+get_gloves_mastery_reload(gloves_m.value)+glove_coll_bonus))
 
             if(reload_time < get_reload(user_gun.value,user_gun_rarity.value)*0.2){
                 reload_time = get_reload(user_gun.value,user_gun_rarity.value)*0.2;
@@ -1877,7 +1943,17 @@
             
             let target_hp = get_target_hp(enemy_type.value,enemy_rarity.value,elite_type.value,gamemode.value)
             let target_ehp = get_target_ehp(target_hp,user_gun.value,user_gun_block,augs);
-            let ttk = get_ttk(target_ehp,average_damage,clip_size,reload_time,rps);
+            let ttk = get_ttk(target_ehp,average_damage+dot_damage,clip_size,reload_time,rps);
+            let max_ttk = get_ttk(target_ehp,damage+dot_damage,clip_size,reload_time,rps);
+            let min_ttk = get_ttk(target_ehp,crit_damage+dot_damage,clip_size,reload_time,rps);
+
+            let super_crit_min_ttk;
+            if(super_crit_damage !== "N/A"){
+                super_crit_min_ttk = get_ttk(target_ehp,super_crit_damage+dot_damage,clip_size,reload_time,rps);
+            }
+            else{
+                super_crit_min_ttk = "N/A";
+            }
 
             // let movement_pen = get_movement_penalty(user_gun.value,user_gun_category,heavy_gear.value,)
             
@@ -1910,7 +1986,7 @@
                             
                             
                             <td>Super Crit Damage: </td>
-                            <td>${super_crit_damage}<br></td>
+                            <td>${super_crit_damage_print}<br></td>
                         </tr>
                         <tr>
                             
@@ -1951,7 +2027,7 @@
                         <tr>
                             
                             
-                            <td>Reload Time: </td>
+                            <td><span class="additional-information" title="Reload time listed in-game is slightly wrong.">Reload Time</span>: </td>
                             <td>${reload_time.toLocaleString(undefined, {maximumFractionDigits: 2})}<br></td>
                         </tr>
                         <tr>
@@ -1974,17 +2050,30 @@
                             <th colspan="2">TTK Info</th>                            
                         </tr>
                         <tr>
-                            <td style="width: 50%;">TTK (seconds)</td>
+                            <td style="width: 50%;"><span class="additional-information" title="TTK assuming you hit an average amount of crits.">TTK (seconds)</span>:</td>
                             <td style="width: 50%;">${ttk.toLocaleString(undefined, {maximumFractionDigits: 4})}</td>
                         </tr>
                         <tr>
-                            <td>Target HP</td>
+                            <td>Target HP:</td>
                             <td>${target_hp.toLocaleString(undefined, {maximumFractionDigits: 2})}</td>
                         </tr>
                         <tr>
-                            <td>Target EHP</td>
+                            <td>Target EHP:</td>
                             <td>${target_ehp.toLocaleString(undefined, {maximumFractionDigits: 2})}</td>
                         </tr>
+                        <tr>
+                            <td><span class="additional-information" title="TTK assuming you hit all crits.">Minimum TTK</span>:</td>
+                            <td>${min_ttk.toLocaleString(undefined, {maximumFractionDigits: 4})}</td>
+                        </tr>
+                        <tr>
+                            <td><span class="additional-information" title="TTK assuming you hit no crits.">Maximum TTK</span>:</td>
+                            <td>${max_ttk.toLocaleString(undefined, {maximumFractionDigits: 4})}</td>
+                        </tr>
+                        <tr>
+                            <td><span class="additional-information" title="TTK assuming you hit all Super Crits.">Super Crit Minimum TTK</span>:</td>
+                            <td>${super_crit_min_ttk.toLocaleString(undefined, {maximumFractionDigits: 4})}</td>
+                        </tr>
+                        
                     </tbody>
                 </table>
                 `;
