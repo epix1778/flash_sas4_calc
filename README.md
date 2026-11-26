@@ -51,7 +51,7 @@ Version 0.5.1
 - Updated reload formula
 
 Version 0.6
-- Reverted UI changes in 5.0 since they didn't work on all devices
+- Reverted UI changes in 0.5 since they didn't work on all devices
 - DoT is now factored into ttk calcs
 - Added wallbang option for zerf
 - Added "NM SNE" and "Apoc SNE" qol buttons
