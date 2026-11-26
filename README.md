@@ -3,7 +3,6 @@ Accurate flash SAS4 calculator
 
 TO DO LIST/KNOWN ISSUES
 
-        - my code sucks (unfixable)
         - class skills cooldowns are not factored into average dps calc
         - need to change dropdowns back to radio buttons?
         - capacity calc probably slightly wrong for low capacity pistols w/ mastery
@@ -12,10 +11,6 @@ TO DO LIST/KNOWN ISSUES
         - pinpoint calculated incorrectly (?)
         - add remaining features: one shots until wave x, one clips until wave x, pierce, shielder dps, finish ttk, screenshot feature?, movement penalty, range slider/visualizer?
         - class skill cooldowns are not factored into ttk calc
-        - need to make it so selecting a boss target automatically assumes shooting at boss
-        - add min/max ttk?
-        - add wallbang option for zerf (since ttk is wrong (isn't it just 2x dps since crits are tied to each?))
-        - dot unaccounted for in ttk
 
 Version 0.1
 - Initial release
