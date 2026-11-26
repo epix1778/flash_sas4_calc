@@ -51,3 +51,18 @@ Version 0.5
 - Prevented changing rarities on prem/cs guns
 - Moved results table to the right for easier viewing (lmk your inputs on this)
 - Reduced size of everything on the page to show all buttons/inputs without the need to scroll (lmk your inputs on this; it might be broken/buggy depending on your device)
+
+Version 0.5.1
+- Updated reload formula
+
+Version 0.6
+- Reverted UI changes in 5.0 since they didn't work on all devices
+- DoT is now factored into ttk calcs
+- Added wallbang option for zerf
+- Added "NM SNE" and "Apoc SNE" qol buttons
+- Selecting a necrosis target will now automatically check "shooting at boss"
+- HVM 001 is now automatically selected upon reloading page (rather than no gun)
+- Fixed reload formula (hopefully for real this time)
+- Added more ttk stats
+- Added more pages (just templates for now)
+- Updated index page
