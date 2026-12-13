@@ -11,6 +11,8 @@ TO DO LIST/KNOWN ISSUES
         - pinpoint calculated incorrectly (?)
         - add remaining features: one shots until wave x, one clips until wave x, pierce, shielder dps, finish ttk, screenshot feature?, movement penalty, range slider/visualizer?
         - class skill cooldowns are not factored into ttk calc
+        - trident ttk wrong
+        - adaptive ttk is buggy for non-energy guns
 
 Version 0.1
 - Initial release
