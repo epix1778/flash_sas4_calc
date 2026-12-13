@@ -63,3 +63,6 @@ Version 0.6
 - Added more ttk stats
 - Added more pages (just templates for now)
 - Updated index page
+
+Version 0.6.1
+- Implemented bandaid fix for adaptive ttk bug
