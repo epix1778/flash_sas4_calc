@@ -1740,7 +1740,7 @@
                 if(gun_block[0].damageType === 3){
                     resistance_modifier = 0.5;
                 }
-                if(augs.includes("adaptive")){
+                if(augs.includes("adaptive") && gun_block[0].damageType === 3){
                     const index = augs.indexOf("adaptive");
                     const grade = augs[index+4];
                     const adaptive = augmentData.find(
